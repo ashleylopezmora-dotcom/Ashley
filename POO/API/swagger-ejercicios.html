@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Ejercicios PHP - Documentación</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            display: flex;
+            background-color: #f8f9fa;
+        }
+
+        .sidebar {
+            width: 300px;
+            height: 100vh;
+            background-color: #2d3748;
+            color: white;
+            padding: 20px;
+            position: fixed;
+            overflow-y: auto;
+        }
+
+        .main-content {
+            margin-left: 300px;
+            padding: 20px;
+            width: calc(100% - 300px);
+        }
+
+        .endpoint {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+        }
+
+        .method {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 4px;
+            color: white;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .get { background-color: #38a169; }
+        .post { background-color: #d69e2e; }
+        .put { background-color: #3182ce; }
+        .delete { background-color: #e53e3e; }
+
+        .url {
+            font-family: monospace;
+            background-color: #f1f1f1;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        .parameters {
+            margin: 20px 0;
+        }
+
+        .parameter {
+            border-bottom: 1px solid #eee;
+            padding: 10px 0;
+        }
+
+        .response {
+            background-color: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+
+        .difficulty {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            color: white;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+
+        .facil { background-color: #38a169; }
+        .intermedio { background-color: #d69e2e; }
+        .dificil { background-color: #e53e3e; }
+        .super-dificil { background-color: #805ad5; }
+
+        h1 {
+            color: #2d3748;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #4a5568;
+            margin: 30px 0 15px;
+        }
+
+        h3 {
+            color: #718096;
+            margin: 20px 0 10px;
+        }
+
+        .description {
+            color: #718096;
+            margin: 10px 0;
+        }
+
+        .tag {
+            background-color: #e2e8f0;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-right: 5px;
+        }
+
+        pre {
+            margin: 0;
+        }
+
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Ejercicios PHP API</h2>
+        <ul style="list-style: none;">
+            <li><h3 style="color: #38a169; margin: 20px 0 10px 0;">Nivel Fácil</h3></li>
+            <li><a href="#contador-vocales" style="color: white; text-decoration: none;">Contador de Vocales</a></li>
+            <li><a href="#suma-digitos" style="color: white; text-decoration: none;">Suma de Dígitos</a></li>
+            <li><a href="#invertir-palabras" style="color: white; text-decoration: none;">Invertir Palabras</a></li>
+
+            <li><h3 style="color: #d69e2e; margin: 20px 0 10px 0;">Nivel Intermedio</h3></li>
+            <li><a href="#validador-password" style="color: white; text-decoration: none;">Validador de Contraseñas</a></li>
+            <li><a href="#calculadora" style="color: white; text-decoration: none;">Calculadora de Expresiones</a></li>
+            <li><a href="#patrones" style="color: white; text-decoration: none;">Generador de Patrones</a></li>
+
+            <li><h3 style="color: #e53e3e; margin: 20px 0 10px 0;">Nivel Difícil</h3></li>
+            <li><a href="#compresion" style="color: white; text-decoration: none;">Compresión de Texto</a></li>
+            <li><a href="#game-of-life" style="color: white; text-decoration: none;">Juego de la Vida</a></li>
+
+            <li><h3 style="color: #805ad5; margin: 20px 0 10px 0;">Nivel Super Difícil</h3></li>
+            <li><a href="#json-parser" style="color: white; text-decoration: none;">Parser JSON</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <h1>Documentación API Ejercicios PHP</h1>
+        <p class="description">Colección de ejercicios de programación en PHP con diferentes niveles de dificultad</p>
+
+        <!-- Nivel Fácil -->
+        <h2>Nivel Fácil</h2>
+
+        <div id="contador-vocales" class="endpoint">
+            <h3>
+                <span class="method get">GET</span>
+                <span class="url">/ejercicios/facil/contar-vocales</span>
+                <span class="difficulty facil">Fácil</span>
+            </h3>
+            <p class="description">Cuenta el número de vocales en una cadena de texto</p>
+
+            <div class="parameters">
+                <h4>Parámetros</h4>
+                <div class="parameter">
+                    <code>texto</code> <span class="tag">string</span> <span class="tag">required</span>
+                    <p>Texto a analizar</p>
+                </div>
+            </div>
+
+            <h4>Ejemplo de Solicitud</h4>
+            <div class="response">
+                <pre>GET /ejercicios/facil/contar-vocales?texto=Hola%20Mundo</pre>
+            </div>
+
+            <h4>Ejemplo de Respuesta</h4>
+            <div class="response">
+                <pre>{
+    "total_vocales": 4,
+    "desglose": {
+        "a": 1,
+        "o": 2,
+        "u": 1
+    }
+}</pre>
+            </div>
+
+            <h4>Implementación</h4>
+            <div class="response">
+                <pre>function contarVocales($texto) {
+    return preg_match_all('/[aeiou]/i', $texto);
+}</pre>
+            </div>
+        </div>
+
+        <div id="suma-digitos" class="endpoint">
+            <h3>
+                <span class="method post">POST</span>
+                <span class="url">/ejercicios/facil/suma-digitos</span>
+                <span class="difficulty facil">Fácil</span>
+            </h3>
+            <p class="description">Suma los dígitos de un número hasta obtener un solo dígito</p>
+
+            <div class="parameters">
+                <h4>Parámetros</h4>
+                <div class="parameter">
+                    <code>numero</code> <span class="tag">integer</span> <span class="tag">required</span>
+                    <p>Número a procesar</p>
+                </div>
+            </div>
+
+            <h4>Ejemplo de Solicitud</h4>
+            <div class="response">
+                <pre>{
+    "numero": 789
+}</pre>
+            </div>
+
+            <h4>Ejemplo de Respuesta</h4>
+            <div class="response">
+                <pre>{
+    "resultado": 6,
+    "pasos": [
+        "7 + 8 + 9 = 24",
+        "2 + 4 = 6"
+    ]
+}</pre>
+            </div>
+
+            <h4>Implementación</h4>
+            <div class="response">
+                <pre>function sumaDigitos($numero) {
+    while(strlen($numero) > 1) {
+        $numero = array_sum(str_split($numero));
+    }
+    return $numero;
+}</pre>
+            </div>
+        </div>
+
+        <!-- Nivel Intermedio -->
+        <h2>Nivel Intermedio</h2>
+
+        <div id="validador-password" class="endpoint">
+            <h3>
+                <span class="method post">POST</span>
+                <span class="url">/ejercicios/intermedio/validar-password</span>
+                <span class="difficulty intermedio">Intermedio</span>
+            </h3>
+            <p class="description">Valida si una contraseña cumple con los requisitos de seguridad</p>
+
+            <div class="parameters">
+                <h4>Parámetros</h4>
+                <div class="parameter">
+                    <code>password</code> <span class="tag">string</span> <span class="tag">required</span>
+                    <p>Contraseña a validar</p>
+                </div>
+            </div>
+
+            <h4>Ejemplo de Solicitud</h4>
+            <div class="response">
+                <pre>{
+    "password": "Abc123!@#"
+}</pre>
+            </div>
+
+            <h4>Ejemplo de Respuesta</h4>
+            <div class="response">
+                <pre>{
+    "valido": true,
+    "requisitos_cumplidos": {
+        "longitud_minima": true,
+        "mayusculas": true,
+        "minusculas": true,
+        "numeros": true,
+        "caracteres_especiales": true
+    }
+}</pre>
+            </div>
+        </div>
+
+        <!-- Nivel Difícil -->
+        <h2>Nivel Difícil</h2>
+
+        <div id="compresion" class="endpoint">
+            <h3>
+                <span class="method post">POST</span>
+                <span class="url">/ejercicios/dificil/comprimir-texto</span>
+                <span class="difficulty dificil">Difícil</span>
+            </h3>
+            <p class="description">Comprime texto usando el algoritmo RLE (Run-Length Encoding)</p>
+
+            <div class="parameters">
+                <h4>Parámetros</h4>
+                <div class="parameter">
+                    <code>texto</code> <span class="tag">string</span> <span class="tag">required</span>
+                    <p>Texto a comprimir</p>
+                </div>
+            </div>
+
+            <h4>Ejemplo de Solicitud</h4>
+            <div class="response">
+                <pre>{
+    "texto": "AABBBCCCC"
+}</pre>
+            </div>
+
+            <h4>Ejemplo de Respuesta</h4>
+            <div class="response">
+                <pre>{
+    "comprimido": "2A3B4C",
+    "ratio_compresion": 0.625,
+    "bytes_originales": 8,
+    "bytes_comprimidos": 5
+}</pre>
+            </div>
+
+            <h4>Implementación</h4>
+            <div class="response">
+                <pre>function comprimirRLE($texto) {
+    return preg_replace_callback(
+        '/(.)\\1*/',
+        function($matches) {
+            return strlen($matches[0]) . $matches[1];
+        },
+        $texto
+    );
+}</pre>
+            </div>
+        </div>
+
+        <!-- Nivel Super Difícil -->
+        <h2>Nivel Super Difícil</h2>
+
+        <div id="json-parser" class="endpoint">
+            <h3>
+                <span class="method post">POST</span>
+                <span class="url">/ejercicios/super-dificil/parse-json</span>
+                <span class="difficulty super-dificil">Super Difícil</span>
+            </h3>
+            <p class="description">Parser JSON personalizado que soporta objetos anidados y arrays</p>
+
+            <div class="parameters">
+                <h4>Parámetros</h4>
+                <div class="parameter">
+                    <code>json</code> <span class="tag">string</span> <span class="tag">required</span>
+                    <p>String JSON a parsear</p>
+                </div>
+            </div>
+
+            <h4>Ejemplo de Solicitud</h4>
+            <div class="response">
+                <pre>{
+    "json": "{\"nombre\":\"Juan\",\"edad\":30,\"hobbies\":[\"lectura\",\"deportes\"]}"
+}</pre>
+            </div>
+
+            <h4>Ejemplo de Respuesta</h4>
+            <div class="response">
+                <pre>{
+    "resultado": {
+        "nombre": "Juan",
+        "edad": 30,
+        "hobbies": ["lectura", "deportes"]
+    },
+    "tipo_datos": {
+        "nombre": "string",
+        "edad": "integer",
+        "hobbies": "array"
+    }
+}</pre>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html> 
